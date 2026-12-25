@@ -107,25 +107,25 @@ export const en: SiteCopy = {
     title: "Journey",
     jobs: [
       {
-        period: "Apr 2026 to today",
+        period: "Apr 2026 – Today",
         place: "OminiSafety, Workplace Safety SaaS",
         role: "Partner and Full Stack Developer",
         text: "I take part in product decisions and build the platform that brings together training, certificates and expiry dates for several companies.",
       },
       {
-        period: "Sep 2024 to today",
+        period: "Sep 2024 – Today",
         place: "Stage Sistemas, Ipatinga, Brazil",
         role: "Support and Systems Analyst",
         text: "LinkPro technical support, operational problem analysis, tax-file processing and correction, user training, infrastructure and internal tool development. I also contribute to process improvement, interface evolution and the company's technical decisions.",
       },
       {
-        period: "Jan 2024 to Aug 2024",
+        period: "Jan 2024 – Aug 2024",
         place: "Coronel Fabriciano and Santa Bárbara, Brazil",
         role: "IT and Administrative Freelancer",
         text: "This is where I moved from administrative work into IT. I handled support and maintenance for computers and printers, built Power BI charts for meetings with the city government and rolled out ClickUp, training the team. I was also the link with the developer of the office website and helped with videos and visual identity.",
       },
       {
-        period: "Apr 2022 to Aug 2023",
+        period: "Apr 2022 – Aug 2023",
         place: "Fundação São Francisco Xavier, Ipatinga, Brazil",
         role: "HR Operations Apprentice",
         text: "Administrative routines and corporate systems using SAP Logon 750, process organization, data control and internal operations support.",

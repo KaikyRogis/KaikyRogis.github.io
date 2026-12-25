@@ -104,25 +104,25 @@ export const pt = {
     title: "Trajetória",
     jobs: [
       {
-        period: "Abr 2026 até hoje",
+        period: "Abr 2026 – Hoje",
         place: "OminiSafety, SaaS de Segurança do Trabalho",
         role: "Sócio e Desenvolvedor Full Stack",
         text: "Participo das decisões do produto e desenvolvo a plataforma que reúne treinamentos, certificados e vencimentos de várias empresas.",
       },
       {
-        period: "Set 2024 até hoje",
+        period: "Set 2024 – Hoje",
         place: "Stage Sistemas, Ipatinga, MG",
         role: "Analista de Suporte e Sistemas",
         text: "Suporte técnico ao LinkPro, análise de problemas operacionais, processamento e correção de arquivos fiscais, treinamento de usuários, infraestrutura e desenvolvimento de ferramentas internas. Também participo da melhoria de processos, da evolução de interfaces e das decisões técnicas da empresa.",
       },
       {
-        period: "Jan 2024 a ago 2024",
+        period: "Jan 2024 – Ago 2024",
         place: "Coronel Fabriciano e Santa Bárbara, MG",
         role: "Freelancer de TI e Administrativo",
         text: "Foi aqui que passei do administrativo para a TI. Cuidei do suporte e da manutenção de computadores e impressoras, criei gráficos no Power BI para reuniões com a prefeitura e implantei o ClickUp, com treinamento da equipe. Também fiz a ponte com o programador do site do escritório e ajudei com vídeos e identidade visual.",
       },
       {
-        period: "Abr 2022 a ago 2023",
+        period: "Abr 2022 – Ago 2023",
         place: "Fundação São Francisco Xavier, Ipatinga, MG",
         role: "Aprendiz de RH Pessoal",
         text: "Rotinas administrativas e sistemas corporativos com SAP Logon 750, organização de processos, controle de dados e suporte a operações internas.",
