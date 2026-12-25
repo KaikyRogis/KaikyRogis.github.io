@@ -1,0 +1,129 @@
+.site-header {
+  position: fixed;
+  z-index: 20;
+  top: 12px;
+  right: var(--gutter);
+  left: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.site-header > * {
+  pointer-events: auto;
+}
+
+.site-header__mark,
+.site-header__nav,
+.site-header__language,
+.site-header__toggle {
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 22%);
+  color: var(--white);
+}
+
+.site-header__mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-right: auto;
+  font: 400 1.25rem/1 var(--font-display);
+  text-decoration: none;
+}
+
+.site-header__nav {
+  display: flex;
+  padding: 0 8px;
+}
+
+.site-header__nav a {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  text-decoration: none;
+  transition: color 150ms;
+}
+
+.site-header__nav a:hover {
+  color: var(--yellow);
+}
+
+.site-header__nav a:focus-visible,
+.site-header__mark:focus-visible {
+  outline-color: var(--yellow);
+  outline-offset: -4px;
+}
+
+.site-header__language {
+  display: flex;
+  gap: 2px;
+  padding: 6px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-header__language span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.site-header__language [data-active="true"] {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.site-header__toggle {
+  display: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+}
+
+@media (max-width: 860px) {
+  .site-header__toggle {
+    display: grid;
+  }
+
+  .site-header__nav {
+    position: absolute;
+    top: 56px;
+    right: 0;
+    left: 0;
+    flex-direction: column;
+    padding: 16px 12px;
+    border-radius: 24px;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-12px);
+    transition:
+      opacity 200ms,
+      transform 300ms var(--ease-out),
+      visibility 200ms;
+  }
+
+  .site-header__nav[data-open="true"] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  .site-header__nav a {
+    height: 60px;
+    font: 400 1.875rem/1 var(--font-display);
+    text-transform: uppercase;
+  }
+}

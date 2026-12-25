@@ -16,19 +16,15 @@ const viewports = {
   mobile: { width: 390, height: 844 },
 };
 const sections = [
-  ["content", "01-hero"],
-  ["about", "02-manifesto"],
-  ["capabilities", "03-capabilities"],
-  ["projects", "04-project-rail"],
+  ["top", "01-hero"],
+  ["about", "02-about"],
+  ["ominisafety", "03-ominisafety"],
+  ["finance-os", "04-finance-os"],
   ["sintegrapro", "05-sintegrapro"],
-  ["ominisafety", "06-ominisafety"],
-  ["finance-os", "07-finance-os"],
-  ["omnichat", "08-omnichat"],
-  ["labs", "09-kaiky-labs"],
-  ["experience", "10-experience"],
-  ["skills", "11-skills"],
-  ["education", "12-education"],
-  ["contact", "13-contact"],
+  ["omnichat", "06-omnichat"],
+  ["skills", "07-skills"],
+  ["journey", "08-journey"],
+  ["contact", "09-contact"],
 ];
 
 async function isReachable() {
@@ -116,15 +112,12 @@ async function assertUnique(files) {
 }
 
 async function preparePage(page) {
-  await page.addInitScript(() => {
-    sessionStorage.setItem("kaiky-os-visited", "1");
-  });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(baseURL, { waitUntil: "networkidle" });
-  await page.evaluate(
-    () => (document.documentElement.dataset.capture = "true"),
-  );
-  await page.waitForSelector("main.motion-off");
+  // Painéis empilhados se cobrem; na captura cada um precisa aparecer inteiro.
+  await page.addStyleTag({
+    content: ".project { position: static !important; }",
+  });
   await page.waitForTimeout(100);
   await page.evaluate(async () => {
     await document.fonts.ready;
@@ -156,13 +149,6 @@ async function captureSections(browser, name, viewport) {
   });
   const page = await context.newPage();
   await preparePage(page);
-  if (name === "desktop") {
-    await page.evaluate(() => {
-      const main = document.querySelector("main");
-      main?.classList.remove("experience-mode");
-      main?.classList.add("professional-mode");
-    });
-  }
   const files = [];
   for (const [id, filename] of sections) {
     const section = page.locator(`#${id}`);
@@ -178,11 +164,6 @@ async function captureSections(browser, name, viewport) {
     files.push(file);
     console.log(`${name}: #${id}`);
   }
-  const footer = page.locator("footer").last();
-  const footerFile = path.join(folder, `14-footer-${name}.png`);
-  await footer.scrollIntoViewIfNeeded();
-  await footer.screenshot({ path: footerFile, animations: "disabled" });
-  files.push(footerFile);
   await assertUnique(files);
   await context.close();
   return files;
@@ -259,7 +240,7 @@ try {
     path.join(outputRoot, "manifest.json"),
     `${JSON.stringify(
       {
-        version: "2.5.1",
+        version: "3.0.0",
         generatedAt: new Date().toISOString(),
         baseURL,
         desktop: desktop.map((file) => path.basename(file)),

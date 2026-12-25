@@ -1,97 +1,114 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { useState } from "react";
+import type { FormEvent, MouseEvent } from "react";
 import { Check, Copy, Send } from "lucide-react";
-import { Localized } from "../i18n";
 
-export function ContactForm() {
-  const [copied, setCopied] = useState(false);
+import type { SiteCopy } from "../content";
+import { EMAIL } from "../content/contact";
 
-  function messageFrom(form: HTMLFormElement) {
-    const data = new FormData(form);
-    return {
-      subject: String(data.get("subject")),
-      body: `Nome: ${data.get("name")}\nE-mail: ${data.get("email")}\n\n${data.get("message")}`,
-    };
-  }
+type FormCopy = SiteCopy["contact"];
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+type CopyStatus = "idle" | "copied" | "failed";
+
+const COPY_FEEDBACK_MS = 2400;
+
+function readMessage(form: HTMLFormElement, copy: FormCopy) {
+  const data = new FormData(form);
+  return {
+    subject: String(data.get("subject")),
+    body: [
+      `${copy.name}: ${data.get("name")}`,
+      `${copy.email}: ${data.get("email")}`,
+      "",
+      data.get("message"),
+    ].join("\n"),
+  };
+}
+
+export function ContactForm({ copy }: { copy: FormCopy }) {
+  const [copyStatus, setCopyStatus] = useState<CopyStatus>("idle");
+  const copyLabels: Record<CopyStatus, string> = {
+    idle: copy.copy,
+    copied: copy.copied,
+    failed: copy.copyFailed,
+  };
+
+  function openEmail(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const { subject, body } = messageFrom(event.currentTarget);
-    window.location.href = `mailto:contato.kaikyrogis@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const { subject, body } = readMessage(event.currentTarget, copy);
+    const query = `subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${EMAIL}?${query}`;
   }
 
-  async function copy(event: FormEvent<HTMLButtonElement>) {
-    const form = event.currentTarget.form;
-    if (!form || !form.reportValidity()) return;
-    const { subject, body } = messageFrom(form);
-    await navigator.clipboard.writeText(
-      `Para: contato.kaikyrogis@gmail.com\nAssunto: ${subject}\n\n${body}`,
-    );
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2400);
+  async function copyMessage(event: MouseEvent<HTMLButtonElement>) {
+    const { form } = event.currentTarget;
+    if (!form?.reportValidity()) return;
+
+    const { subject, body } = readMessage(form, copy);
+    try {
+      await navigator.clipboard.writeText(`${EMAIL}\n${subject}\n\n${body}`);
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("failed");
+    }
+    window.setTimeout(() => setCopyStatus("idle"), COPY_FEEDBACK_MS);
   }
 
   return (
-    <Localized>
-      <div className="contact-form-wrap">
-        <form className="contact-form" onSubmit={submit}>
-          <label>
-            Nome
-            <input
-              name="name"
-              autoComplete="name"
-              required
-              placeholder="Como posso te chamar?"
-            />
-          </label>
-          <label>
-            E-mail
-            <input
-              name="email"
-              type="email"
-              autoComplete="email"
-              required
-              placeholder="voce@empresa.com"
-            />
-          </label>
-          <label>
-            Assunto
-            <input
-              name="subject"
-              required
-              placeholder="Projeto, oportunidade ou conversa"
-            />
-          </label>
-          <label className="full">
-            Mensagem
-            <textarea
-              name="message"
-              required
-              rows={4}
-              placeholder="Conte um pouco sobre o desafio…"
-            />
-          </label>
-          <div className="contact-submit full">
-            <button className="primary" type="submit">
-              ABRIR E-MAIL <Send size={15} />
-            </button>
-            <button
-              className="secondary copy-message"
-              type="button"
-              onClick={copy}
-            >
-              {copied ? <Check size={15} /> : <Copy size={15} />}{" "}
-              {copied ? "MENSAGEM COPIADA" : "COPIAR MENSAGEM"}
-            </button>
-          </div>
-        </form>
-        <p className="contact-disclaimer">
-          Ao continuar, abriremos o aplicativo de e-mail do seu dispositivo. Se
-          ele não estiver configurado, use “Copiar mensagem”. Nenhum dado é
-          armazenado por este site.
-        </p>
+    <form className="contact-form" onSubmit={openEmail}>
+      <label>
+        {copy.name}
+        <input
+          name="name"
+          autoComplete="name"
+          required
+          placeholder={copy.namePlaceholder}
+        />
+      </label>
+      <label>
+        {copy.email}
+        <input
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+          placeholder={copy.emailPlaceholder}
+        />
+      </label>
+      <label>
+        {copy.subject}
+        <input
+          name="subject"
+          autoComplete="off"
+          required
+          placeholder={copy.subjectPlaceholder}
+        />
+      </label>
+      <label>
+        {copy.message}
+        <textarea
+          name="message"
+          required
+          rows={5}
+          placeholder={copy.messagePlaceholder}
+        />
+      </label>
+      <div className="contact-form__actions">
+        <button className="button button--solid" type="submit">
+          {copy.send}
+          <Send aria-hidden="true" />
+        </button>
+        <button className="button" type="button" onClick={copyMessage}>
+          <span aria-live="polite">{copyLabels[copyStatus]}</span>
+          {copyStatus === "copied" ? (
+            <Check aria-hidden="true" />
+          ) : (
+            <Copy aria-hidden="true" />
+          )}
+        </button>
       </div>
-    </Localized>
+      <p className="contact-form__privacy">{copy.privacy}</p>
+    </form>
   );
 }

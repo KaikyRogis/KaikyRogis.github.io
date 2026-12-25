@@ -1,0 +1,136 @@
+.skills {
+  position: relative;
+  padding: clamp(72px, 9vw, 144px) var(--gutter);
+  background: var(--ink);
+  color: var(--white);
+}
+
+.skills :focus-visible {
+  outline-color: var(--yellow);
+}
+
+.skills__heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 24px 64px;
+}
+
+.skills__heading p {
+  max-width: 44ch;
+  font-size: 1.1875rem;
+}
+
+.skills__levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 40px;
+}
+
+.skills__levels .skill {
+  min-height: 48px;
+  cursor: pointer;
+}
+
+.skills__levels .skill[aria-pressed="true"] {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+}
+
+.skills__groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px clamp(32px, 6vw, 96px);
+  margin-top: 64px;
+}
+
+.skills__groups h3 {
+  margin-bottom: 18px;
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.skills__groups ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 20px;
+  border: 2px solid var(--yellow);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  transition:
+    opacity 200ms,
+    transform 300ms var(--ease-spring);
+}
+
+.skill--frequent {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.skill--learning {
+  border-style: dashed;
+  border-color: #ff8f7d;
+}
+
+.skill[data-dimmed="true"] {
+  opacity: 0.28;
+  transform: scale(0.94);
+}
+
+/* ===== Idiomas ===== */
+
+.languages__title {
+  margin: clamp(56px, 7vw, 104px) 0 18px;
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.languages {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.languages li {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(24px, 3vw, 44px);
+  border: 3px solid var(--yellow);
+  border-radius: 28px;
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+.languages li:first-child {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.languages__name {
+  font: 400 clamp(2rem, 3.6vw, 3.5rem) / 1.05 var(--font-display);
+  text-transform: uppercase;
+}
+
+.languages li:first-child .languages__name {
+  font-size: clamp(3.5rem, 8.4vw, 8.5rem);
+}
+
+@media (max-width: 860px) {
+  .languages,
+  .skills__heading,
+  .skills__groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,266 @@
+.hero {
+  --figure-width: min(58vw, 104svh);
+  --word-size: min(18.2vw, 40svh);
+  position: relative;
+  isolation: isolate;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--yellow);
+}
+
+/* Retícula de impressão atrás do desenho */
+.hero__burst {
+  position: absolute;
+  z-index: -3;
+  bottom: -30svh;
+  left: 50%;
+  width: 130svh;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #ff8a00 34%, transparent 36%) 0 0 / 18px
+    18px;
+  mask-image: radial-gradient(circle, #000 20%, transparent 68%);
+  transform: translateX(-50%);
+}
+
+/* ===== Nome ===== */
+
+.hero__name {
+  position: absolute;
+  z-index: -2;
+  top: 15svh;
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1.6vw;
+  font: 400 var(--word-size) / 1 var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.hero__word {
+  display: block;
+  pointer-events: none;
+}
+
+.hero__letters {
+  display: block;
+  transform: scaleY(1.36);
+  transform-origin: top;
+  animation: name-rise 900ms var(--ease-out) backwards;
+}
+
+.hero__word--last .hero__letters {
+  animation-delay: 120ms;
+}
+
+/* ===== Desenho ===== */
+
+.hero__figure {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: 50%;
+  width: var(--figure-width);
+  margin-left: calc(var(--figure-width) * -0.49);
+  animation: figure-pop 900ms 200ms var(--ease-spring) backwards;
+}
+
+.hero__portrait {
+  position: relative;
+}
+
+.hero__portrait img {
+  width: 100%;
+}
+
+.hero__portrait .hero__sketch {
+  --mask:
+    radial-gradient(
+      circle var(--r0, 0px) at var(--x0, 48%) var(--y0, 30%),
+      #000 calc(100% - 1px),
+      transparent
+    ),
+    radial-gradient(
+      circle var(--r1, 0px) at var(--x1, 48%) var(--y1, 30%),
+      #000 calc(100% - 1px),
+      transparent
+    ),
+    radial-gradient(
+      circle var(--r2, 0px) at var(--x2, 48%) var(--y2, 30%),
+      #000 calc(100% - 1px),
+      transparent
+    );
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  -webkit-mask-image: var(--mask);
+  mask-image: var(--mask);
+}
+
+.hero__toggle {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translateX(-50%) rotate(-2deg);
+  transition: transform 200ms var(--ease-spring);
+}
+
+.hero__toggle:hover {
+  transform: translateX(-50%) rotate(1deg) scale(1.04);
+}
+
+.hero__toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ===== Texto ===== */
+
+.hero__lead {
+  position: absolute;
+  bottom: clamp(24px, 5svh, 56px);
+  left: var(--gutter);
+  width: min(16.5vw, 310px);
+  font-size: clamp(1.0625rem, 1.35vw, 1.375rem);
+  font-weight: 550;
+  line-height: 1.35;
+}
+
+.hero__actions {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(24px, 5svh, 56px);
+  display: grid;
+  gap: 10px;
+}
+
+@keyframes name-rise {
+  from {
+    transform: translateY(70%) scaleY(0.2);
+  }
+}
+
+@keyframes figure-pop {
+  from {
+    transform: translateY(45%) rotate(5deg);
+  }
+}
+
+/* ===== Faixa ===== */
+
+.strip {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background: var(--cobalt);
+  color: var(--white);
+}
+
+.strip__track,
+.strip__track ul {
+  display: flex;
+  width: max-content;
+}
+
+.strip__track li {
+  padding: 18px 28px 20px;
+  font: 400 clamp(1.5rem, 2.6vw, 2.5rem) / 1.2 var(--font-display);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.strip__track li:nth-child(even) {
+  color: var(--yellow);
+}
+
+/* ===== Telas em pé: nome em cima e na frente do desenho ===== */
+
+@media (max-width: 1080px), (max-aspect-ratio: 1/1) {
+  .hero__burst {
+    top: 0;
+    bottom: auto;
+    width: min(150vw, 100svh);
+  }
+
+  .hero {
+    --figure-width: min(118vw, 74svh);
+    --word-size: min(44vw, 30svh);
+    height: auto;
+    padding: 84px 0 32px;
+  }
+
+  .hero__name {
+    display: contents;
+  }
+
+  .hero__word {
+    position: relative;
+    z-index: -2;
+    font: 400 var(--word-size) / 0.92 var(--font-display);
+    letter-spacing: -0.015em;
+    text-align: center;
+  }
+
+  .hero__letters {
+    transform: none;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero__figure {
+    position: relative;
+    bottom: auto;
+    order: 1;
+    margin-top: calc(var(--word-size) * -0.4);
+  }
+
+  .hero__word--last {
+    z-index: 1;
+    order: 2;
+    margin-top: calc(var(--word-size) * -0.97);
+    color: var(--white);
+  }
+
+  /* O rascunho é branco: o sobrenome escurece para continuar legível */
+  .hero:has(.hero__toggle[aria-pressed="true"]) .hero__word--last {
+    color: var(--ink);
+  }
+
+  .hero__toggle {
+    bottom: calc(var(--word-size) * 0.98);
+    z-index: 2;
+  }
+
+  .hero__lead,
+  .hero__actions {
+    position: static;
+    order: 3;
+    width: auto;
+    margin: 28px var(--gutter) 0;
+  }
+
+  .hero__lead {
+    font-size: 1.25rem;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}

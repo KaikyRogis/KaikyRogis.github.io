@@ -1,0 +1,88 @@
+.journey {
+  padding: clamp(72px, 9vw, 144px) var(--gutter);
+}
+
+.journey__jobs {
+  margin-top: clamp(40px, 5vw, 72px);
+}
+
+.journey__jobs article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 16px clamp(24px, 5vw, 80px);
+  padding: 32px 0 44px;
+  border-top: 3px solid var(--ink);
+}
+
+.journey__period {
+  color: var(--cobalt);
+  font: 400 clamp(1.875rem, 3.6vw, 3.25rem) / 1.1 var(--font-display);
+}
+
+.journey__jobs h3 {
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.journey__place {
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.journey__jobs article p:last-child {
+  max-width: 66ch;
+}
+
+.journey__extra {
+  padding-top: 28px;
+  border-top: 3px solid var(--ink);
+}
+
+.education {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 24px clamp(24px, 5vw, 80px);
+  margin: clamp(48px, 6vw, 88px) calc(var(--gutter) * -1)
+    calc(clamp(72px, 9vw, 144px) * -1);
+  padding: clamp(48px, 6vw, 88px) var(--gutter);
+  background: #d5dcff;
+}
+
+.education h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.education__degree {
+  margin: 8px 0 12px;
+  font: 400 clamp(2.25rem, 4.4vw, 4rem) / 1.05 var(--font-display);
+  text-transform: uppercase;
+}
+
+.education__school {
+  font-weight: 600;
+}
+
+.education ul {
+  margin-top: 24px;
+  columns: 2;
+  column-gap: 32px;
+}
+
+.education li {
+  padding: 8px 0;
+  font-weight: 600;
+  break-inside: avoid;
+}
+
+@media (max-width: 860px) {
+  .journey__jobs article,
+  .education {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .education ul {
+    column-gap: 20px;
+  }
+}

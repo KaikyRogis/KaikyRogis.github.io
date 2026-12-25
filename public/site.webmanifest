@@ -1,11 +1,11 @@
 {
-  "name": "Kaiky Rogis — Digital Systems",
+  "name": "Kaiky Rogis",
   "short_name": "Kaiky Rogis",
   "description": "Sistemas, automação e experiências digitais.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#05070B",
-  "theme_color": "#05070B",
+  "background_color": "#ffc629",
+  "theme_color": "#ffc629",
   "icons": [
     {
       "src": "/favicon.svg",

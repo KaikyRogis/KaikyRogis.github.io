@@ -1,35 +1,27 @@
 import type { Metadata } from "next";
-import { PortfolioPage } from "../page";
+import { PortfolioPage } from "../components/PortfolioPage";
+
+const DESCRIPTION =
+  "Kaiky Rogis turns real problems into systems, automation and digital experiences. See the projects, skills and journey.";
 
 export const metadata: Metadata = {
   title: "Kaiky Rogis | Systems and Automation Developer",
-  description:
-    "Kaiky Rogis' portfolio: systems, automation, databases, technical support and digital products.",
-  keywords: [
-    "Kaiky Rogis",
-    "systems developer",
-    "automation",
-    "Next.js",
-    "NestJS",
-    "PostgreSQL",
-    "SintegraPro",
-    "OminiSafety",
-  ],
+  description: DESCRIPTION,
   alternates: {
     canonical: "/en/",
     languages: { "pt-BR": "/", en: "/en/" },
   },
   openGraph: {
-    title: "Kaiky Rogis — Digital Systems",
-    description:
-      "I turn real problems into systems, automation and digital experiences.",
+    title: "Kaiky Rogis",
+    description: DESCRIPTION,
     url: "https://kaikyrogis.github.io/en/",
     locale: "en_US",
+    images: ["/og.png"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kaiky Rogis — Digital Systems",
-    description: "Systems, automation and digital experiences.",
+    title: "Kaiky Rogis",
+    description: DESCRIPTION,
     images: ["/og.png"],
   },
 };
