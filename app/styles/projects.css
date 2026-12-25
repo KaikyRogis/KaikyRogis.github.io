@@ -30,13 +30,15 @@
   display: grid;
   grid-template-columns: minmax(280px, 0.62fr) minmax(0, 1.38fr);
   grid-template-rows: auto 1fr;
+  min-height: 100svh;
   gap: clamp(20px, 3svh, 40px) clamp(32px, 5vw, 88px);
   padding: 84px var(--gutter) clamp(28px, 5svh, 56px);
 }
 
 .project__title {
   grid-column: 1 / -1;
-  font: 400 min(17vw, 34svh) / 0.98 var(--font-display);
+  font: 400 calc(min(17vw, 34svh) / var(--text-scale)) / 0.98
+    var(--font-display);
   letter-spacing: -0.015em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -107,12 +109,15 @@
  * Cada painel trava ocupando a tela inteira. A margem é a pausa: só depois de
  * rolar essa distância o próximo começa a subir por cima. Ela é curta porque,
  * parada demais, a rolagem perde a fluidez.
+ *
+ * No celular, as barras do navegador somem ao descer e voltam ao subir. O fundo
+ * cobre a tela sem as barras (lvh), e o conteúdo e o ponto da trava usam a tela
+ * com elas (svh). Assim nada se mexe quando elas mudam: não usar dvh aqui.
  */
 .project {
   --pause: 30svh;
   position: sticky;
-  top: min(0px, 100dvh - var(--panel-height, 100dvh));
-  display: grid;
+  top: min(0px, 100svh - var(--content-height, 100svh));
   min-height: 100lvh;
 }
 
@@ -129,22 +134,43 @@
   .project__inner {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
-    gap: 24px;
-    padding: 88px var(--gutter) 64px;
+    align-content: space-between;
+    gap: 18px;
+    padding: 82px var(--gutter) 28px;
   }
 
   .project__title {
-    font-size: 17.5vw;
+    font-size: calc(17.5vw / var(--text-scale));
   }
 
   .project__media {
     grid-row: 2;
-    width: 100%;
+    justify-self: center;
+    /* Em telas baixas a imagem encolhe para o botão caber junto */
+    width: clamp(58%, (100svh - var(--text-space)) * 1.7, 100%);
     margin-top: 0;
   }
 
+  .project {
+    /* Altura que título, textos e botão ocupam em volta da imagem */
+    --text-space: 510px;
+  }
+
+  .project--finance-os {
+    --text-space: 565px;
+  }
+
   .project--finance-os .project__media {
-    margin-bottom: 5%;
+    margin-bottom: 4%;
+  }
+
+  .project__summary {
+    margin-top: 12px;
+    font-size: 1.125rem;
+  }
+
+  .project__role {
+    margin: 12px 0 18px;
   }
 
   .project__phone {

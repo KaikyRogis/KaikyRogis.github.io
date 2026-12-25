@@ -43,7 +43,7 @@ for (const viewport of [
     await page.goto("/");
     await page.waitForFunction(() =>
       [...document.querySelectorAll<HTMLElement>(".project")].every((panel) =>
-        panel.style.getPropertyValue("--panel-height"),
+        panel.style.getPropertyValue("--content-height"),
       ),
     );
 
@@ -112,6 +112,10 @@ test("project dialog opens, closes with Escape and returns focus", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   const trigger = page.locator("#ominisafety button");
+  // Para onde o painel trava: o Playwright centralizaria o botão e passaria do ponto
+  await page
+    .locator("#ominisafety")
+    .evaluate((panel) => panel.scrollIntoView({ behavior: "instant" }));
   await trigger.click();
   await expect(page.getByRole("dialog", { name: "OminiSafety" })).toBeVisible();
   await page.keyboard.press("Escape");
@@ -146,7 +150,6 @@ test("English page has no Portuguese interface text", async ({ page }) => {
 
 for (const path of ["/", "/en/"]) {
   test(`axe finds no serious problems in ${path}`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);
     const { violations } = await new AxeBuilder({ page }).analyze();
     const serious = violations.filter((violation) =>
@@ -155,3 +158,80 @@ for (const path of ["/", "/en/"]) {
     expect(serious).toEqual([]);
   });
 }
+
+test("stickers stay on the board when the browser bars resize the page", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 411, height: 855 });
+  await page.goto("/");
+  const dog = page.locator(".sticker--dog");
+  await dog.scrollIntoViewIfNeeded();
+  const box = (await dog.boundingBox())!;
+  await page.mouse.move(box.x + 60, box.y + 60);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 90, box.y + 100, { steps: 6 });
+  await page.mouse.up();
+
+  for (const height of [727, 855, 727]) {
+    await page.mouse.wheel(0, height === 855 ? 300 : -300);
+    await page.setViewportSize({ width: 411, height });
+    await page.waitForTimeout(400);
+  }
+
+  // A folga cobre os cantos do adesivo inclinado
+  const distanceAboveBoard = await dog.evaluate(
+    (element) =>
+      element.parentElement!.getBoundingClientRect().top -
+      element.getBoundingClientRect().top,
+  );
+  expect(distanceAboveBoard).toBeLessThanOrEqual(20);
+});
+
+test("opening sentence stays below the portrait when the browser shrinks text", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 411, height: 790 });
+  await page.goto("/");
+  await page.addStyleTag({
+    content: ".hero__word { font-size: 110px !important; }",
+  });
+  const gap = await page.evaluate(async () => {
+    const figure = document.querySelector(".hero__figure")!;
+    // A animação de entrada tira o desenho do lugar enquanto roda
+    await Promise.all(figure.getAnimations().map(({ finished }) => finished));
+    const lead = document.querySelector(".hero__lead")!;
+    return (
+      lead.getBoundingClientRect().top - figure.getBoundingClientRect().bottom
+    );
+  });
+  expect(gap).toBeGreaterThan(0);
+});
+
+test("a pinned project keeps its title and button when the bars come back", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 411, height: 727 });
+  await page.goto("/");
+  const styles = await page.evaluate(() =>
+    [...document.styleSheets]
+      .flatMap((sheet) => [...sheet.cssRules])
+      .map((rule) => rule.cssText)
+      .filter((text) => text.includes(".project"))
+      .join(),
+  );
+  // dvh muda durante a rolagem e tiraria o painel do lugar
+  expect(styles).not.toContain("dvh");
+
+  await page.evaluate(() => {
+    document.documentElement.style.scrollBehavior = "auto";
+    const section = document.querySelector(".projects")!;
+    window.scrollTo(
+      0,
+      section.getBoundingClientRect().top + window.scrollY + 60,
+    );
+  });
+  const title = await page.locator("#ominisafety h3").boundingBox();
+  const button = await page.locator("#ominisafety button").boundingBox();
+  expect(title!.y).toBeGreaterThanOrEqual(72);
+  expect(button!.y + button!.height).toBeLessThanOrEqual(727);
+});

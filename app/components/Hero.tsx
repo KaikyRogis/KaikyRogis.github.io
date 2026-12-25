@@ -11,10 +11,12 @@ import {
 
 import type { SiteCopy } from "../content";
 import { RESUME_FILE, RESUME_URL } from "../content/contact";
+import { useTextScale } from "../hooks/useTextScale";
 import { HeroPortrait } from "./HeroPortrait";
 
 export function Hero({ copy }: { copy: SiteCopy }) {
   const heroRef = useRef<HTMLElement>(null);
+  useTextScale();
   const isMotionReduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: heroRef,

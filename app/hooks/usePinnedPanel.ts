@@ -2,18 +2,19 @@ import { useEffect } from "react";
 import type { RefObject } from "react";
 
 /**
- * Informa ao CSS a altura real do painel. Com ela, um painel mais alto que a
- * tela só trava depois que o fim dele, onde fica o botão, apareceu.
+ * Informa ao CSS a altura do conteúdo do painel. Com ela, um conteúdo mais
+ * alto que a tela só trava depois que o fim dele, onde fica o botão, apareceu.
  */
 export function usePinnedPanel(panelRef: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const panel = panelRef.current;
-    if (!panel) return;
+    const content = panel?.firstElementChild;
+    if (!panel || !(content instanceof HTMLElement)) return;
 
     const observer = new ResizeObserver(() => {
-      panel.style.setProperty("--panel-height", `${panel.offsetHeight}px`);
+      panel.style.setProperty("--content-height", `${content.offsetHeight}px`);
     });
-    observer.observe(panel);
+    observer.observe(content);
     return () => observer.disconnect();
   }, [panelRef]);
 }
@@ -36,6 +37,6 @@ export function scrollToPinnedPanel(panel: HTMLElement | null) {
     }
     previous = previous.previousElementSibling;
   }
-  top += Math.max(0, panel.offsetHeight - window.innerHeight);
+  top -= parseFloat(getComputedStyle(panel).top);
   window.scrollTo({ top, behavior: "instant" });
 }
