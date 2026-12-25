@@ -94,8 +94,8 @@ export const en: SiteCopy = {
     filterLabel: "Highlight by level",
     levels: {
       frequent: "Frequent Use",
-      practical: "Hands-on experience",
-      learning: "Still learning",
+      practical: "Hands-On Experience",
+      learning: "Still Learning",
     },
     languagesTitle: "Languages",
     languages: [
