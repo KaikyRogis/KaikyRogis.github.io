@@ -8,7 +8,7 @@ import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 const BASE_FILE = "resume/curriculo-base.pdf";
 const OUTPUT_FILE = "public/Currículo - Kaiky Rogis Vieira De Jesus.pdf";
 const STAGE_START = { year: 2024, month: 9 };
-const LABEL = { right: 558.2, baseline: 415.5, size: 7.55 };
+const LABEL = { right: 558.2, baseline: 430.35, size: 7.55 };
 
 /** Conta o mês de entrada e o atual, como nas outras experiências do currículo. */
 function countMonths(start, today) {
