@@ -34,7 +34,7 @@
   display: flex;
   justify-content: space-between;
   padding: 0 1.6vw;
-  font: 400 var(--word-size) / 1 var(--font-display);
+  font: 400 calc(var(--word-size) / var(--text-scale)) / 1 var(--font-display);
   letter-spacing: -0.015em;
 }
 
@@ -209,9 +209,14 @@
   .hero__word {
     position: relative;
     z-index: -2;
-    font: 400 var(--word-size) / 0.92 var(--font-display);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    /* A altura não depende da letra: o desenho e a frase contam com ela */
+    height: calc(var(--word-size) * 0.92);
+    font: 400 calc(var(--word-size) / var(--text-scale)) / 0.92
+      var(--font-display);
     letter-spacing: -0.015em;
-    text-align: center;
   }
 
   .hero__letters {
