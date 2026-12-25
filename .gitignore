@@ -46,3 +46,6 @@ next-env.d.ts
 # Local QA artifacts
 /tmp/
 *.tsbuildinfo
+
+# Gerado por scripts/update-resume.mjs
+/public/Curr*.pdf

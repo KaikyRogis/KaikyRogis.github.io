@@ -31,39 +31,25 @@ for (const viewport of VIEWPORTS) {
   });
 }
 
-test("stacked panels never crop their own content", async ({ page }) => {
-  const sizes = [
-    { width: 1000, height: 740 },
-    { width: 1366, height: 740 },
-    { width: 1920, height: 1080 },
-  ];
-  for (const size of sizes) {
-    await page.setViewportSize(size);
-    await page.goto("/");
-    for (const slug of PROJECT_SLUGS) {
-      const hidden = await page.locator(`#${slug}`).evaluate((panel) => {
-        const button = panel.querySelector("button")!.getBoundingClientRect();
-        return button.bottom - panel.getBoundingClientRect().bottom;
-      });
-      expect(hidden).toBeLessThanOrEqual(0);
+test("no project covers the button of another while scrolling", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 680 });
+  await page.goto("/");
+  for (const slug of PROJECT_SLUGS) {
+    const button = page.locator(`#${slug} button`);
+    for (const block of ["end", "center", "start"] as const) {
+      const isOnTop = await button.evaluate((element, position) => {
+        const header = document.querySelector("header")!;
+        element.style.scrollMargin = `${header.offsetHeight + 40}px`;
+        element.scrollIntoView({ block: position, behavior: "instant" });
+        const { x, y, width, height } = element.getBoundingClientRect();
+        const top = document.elementFromPoint(x + width / 2, y + height / 2);
+        return element.contains(top);
+      }, block);
+      expect(isOnTop, `${slug} at ${block}`).toBe(true);
     }
   }
-});
-
-test("keyboard focus uncovers a stacked project panel", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/");
-  const button = page.locator("#finance-os button");
-  await page.locator("#omnichat button").focus();
-  await page.keyboard.press("Shift+Tab");
-  await page.keyboard.press("Shift+Tab");
-  await expect(button).toBeFocused();
-  const isUncovered = await button.evaluate((element) => {
-    const { x, y, width, height } = element.getBoundingClientRect();
-    const top = document.elementFromPoint(x + width / 2, y + height / 2);
-    return element.contains(top);
-  });
-  expect(isUncovered).toBe(true);
 });
 
 test("sketch button works on phones and on desktop", async ({ page }) => {
@@ -103,7 +89,7 @@ test("skill level button dims the other skills", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Em evolução" }).click();
   await expect(page.locator(".skills__groups [data-dimmed=false]")).toHaveCount(
-    2,
+    3,
   );
 });
 

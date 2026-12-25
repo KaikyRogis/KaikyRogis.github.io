@@ -63,6 +63,17 @@ export function Skills({ copy, locale }: Props) {
           </section>
         ))}
       </div>
+      <h3 className="languages__title">{copy.skills.languagesTitle}</h3>
+      <ul className="languages">
+        {copy.skills.languages.map(({ name, level, detail }) => (
+          <li key={name}>
+            <p className="languages__name">
+              {name} <span>{level}</span>
+            </p>
+            <p>{detail}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

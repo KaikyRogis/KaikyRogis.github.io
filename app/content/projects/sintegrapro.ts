@@ -14,14 +14,17 @@ export const sintegraPro: Project = {
   slug: "sintegrapro",
   title: "SintegraPro",
   category: { pt: "Sistema desktop fiscal", en: "Tax desktop app" },
-  status: { pt: "Showcase público", en: "Public showcase" },
+  status: {
+    pt: "Projeto autoral, em evolução",
+    en: "My own project, evolving",
+  },
   summary: {
-    pt: "Processa, corrige e valida arquivos fiscais em rede, com histórico, backup e atualização distribuída.",
-    en: "Processes, corrects and validates tax files over a network, with history, backup and distributed updates.",
+    pt: "Processa o Sintegra e corrige SPED Fiscal e SPED Contribuições, em rede, com histórico e backup.",
+    en: "Processes Sintegra files and corrects SPED Fiscal and SPED Contribuições (Brazilian tax files) over a network, with history and backup.",
   },
   role: {
-    pt: "Arquitetura, desenvolvimento, testes, interface, documentação e evolução",
-    en: "Architecture, development, testing, interface, documentation and evolution",
+    pt: "Criado e desenvolvido só por mim, de ponta a ponta",
+    en: "Created and developed by me alone, end to end",
   },
   problem: {
     pt: "Processos fiscais complexos, sujeitos a erros e que exigem rastreabilidade, padronização e validação.",
@@ -32,12 +35,15 @@ export const sintegraPro: Project = {
     en: "A desktop app with guided workflows, operational history, and server and workstation administration.",
   },
   contribution: {
-    pt: "Transformei regras operacionais em um fluxo rastreável, com persistência, backup e distribuição de atualizações.",
-    en: "I turned operational rules into a traceable workflow with persistence, backup and distributed updates.",
+    pt: "Desenvolvi o sistema inteiro sozinho e transformei regras operacionais em um fluxo rastreável, com persistência, backup e distribuição de atualizações.",
+    en: "I built the whole system on my own and turned operational rules into a traceable workflow with persistence, backup and distributed updates.",
   },
   stack: ["Electron", "Node.js", "PostgreSQL", "NSIS", "PowerShell"],
   implemented: {
     pt: [
+      "Processamento do Sintegra",
+      "Correção de SPED Fiscal",
+      "Correção de SPED Contribuições",
       "Desktop",
       "Servidor e estações",
       "PostgreSQL",
@@ -45,6 +51,9 @@ export const sintegraPro: Project = {
       "Atualizações",
     ],
     en: [
+      "Sintegra processing",
+      "SPED Fiscal correction",
+      "SPED Contribuições correction",
       "Desktop",
       "Server and workstations",
       "PostgreSQL",
@@ -52,7 +61,7 @@ export const sintegraPro: Project = {
       "Updates",
     ],
   },
-  inProgress: { pt: ["Evolução contínua"], en: ["Ongoing evolution"] },
+  inProgress: { pt: ["Gestor fiscal"], en: ["Tax manager"] },
   planned: { pt: [], en: [] },
   shots: [
     createShot(
@@ -83,7 +92,7 @@ export const sintegraPro: Project = {
     createShot("ajuda-guia-rapido", "Guia rápido do sistema", "Quick guide"),
   ],
   note: {
-    pt: "Capturas reais do showcase público, com informações sensíveis removidas.",
-    en: "Real screens from the public showcase, with sensitive information removed.",
+    pt: "Telas do showcase público, de uma versão anterior, com informações sensíveis removidas.",
+    en: "Screens from the public showcase, from an earlier version, with sensitive information removed.",
   },
 };

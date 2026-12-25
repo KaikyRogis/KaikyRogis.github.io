@@ -21,25 +21,6 @@ type Props = {
   onOpen: () => void;
 };
 
-/**
- * Stacked panels are sticky, so a focused button can sit under the next panel.
- * Scrolling to the panel's place in the flow uncovers it for keyboard users.
- */
-function uncoverPanel(panel: HTMLElement | null) {
-  const section = panel?.parentElement;
-  if (!panel || !section) return;
-
-  let top = section.getBoundingClientRect().top + window.scrollY;
-  let previous = panel.previousElementSibling;
-  while (previous) {
-    if (previous.matches(".project")) {
-      top += previous.getBoundingClientRect().height;
-    }
-    previous = previous.previousElementSibling;
-  }
-  window.scrollTo({ top, behavior: "instant" });
-}
-
 export function ProjectPanel({
   project,
   locale,
@@ -51,7 +32,7 @@ export function ProjectPanel({
   const isMotionReduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: panelRef,
-    offset: ["start end", "start start"],
+    offset: ["start end", "start 0.3"],
   });
   const rotate = useTransform(
     scrollYProgress,
@@ -89,11 +70,6 @@ export function ProjectPanel({
             type="button"
             aria-haspopup="dialog"
             onClick={onOpen}
-            onFocus={(event) => {
-              if (event.currentTarget.matches(":focus-visible")) {
-                uncoverPanel(panelRef.current);
-              }
-            }}
           >
             {openLabel}
             <span className="sr-only">: {project.title}</span>

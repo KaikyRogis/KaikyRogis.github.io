@@ -1,4 +1,14 @@
-import type { Project } from "./types";
+import type { Project, ProjectShot } from "./types";
+
+function createShot(file: string, pt: string, en: string): ProjectShot {
+  return {
+    src: `/projects/finance-os/${file}.webp`,
+    alt: { pt: `Tela do FinanceOS: ${pt}`, en: `FinanceOS screen: ${en}` },
+    caption: { pt, en },
+    width: 1920,
+    height: 1080,
+  };
+}
 
 export const financeOs: Project = {
   slug: "finance-os",
@@ -28,14 +38,23 @@ export const financeOs: Project = {
     pt: "Modelei os domínios financeiros e conectei interface, API e PostgreSQL em uma experiência única.",
     en: "I modeled the financial domains and connected interface, API and PostgreSQL into one experience.",
   },
-  stack: ["Monorepo", "Web", "Mobile", "API", "PostgreSQL"],
+  stack: [
+    "React",
+    "Vite",
+    "Tauri",
+    "React Native / Expo",
+    "NestJS",
+    "Prisma",
+    "PostgreSQL",
+  ],
   implemented: {
     pt: [
       "Web e celular",
       "API",
       "PostgreSQL",
       "Cartões e faturas",
-      "Planejamento",
+      "Orçamento e metas",
+      "Relatórios",
       "Wishlist",
     ],
     en: [
@@ -43,49 +62,36 @@ export const financeOs: Project = {
       "API",
       "PostgreSQL",
       "Cards and statements",
-      "Planning",
+      "Budget and goals",
+      "Reports",
       "Wishlist",
     ],
   },
   inProgress: {
-    pt: ["Relatórios", "Refinamento de fluxos"],
-    en: ["Reports", "Flow refinement"],
+    pt: ["Refinamento de fluxos"],
+    en: ["Flow refinement"],
   },
   planned: {
     pt: ["Assistente inteligente", "Automações adicionais"],
     en: ["Smart assistant", "More automation"],
   },
   shots: [
-    {
-      src: "/projects/finance-os/entrada.webp",
-      alt: {
-        pt: "Tela de entrada da nova versão do FinanceOS",
-        en: "Sign-in screen of the new FinanceOS version",
-      },
-      caption: { pt: "Entrada da versão nova", en: "New version sign-in" },
-      width: 1920,
-      height: 1080,
-    },
-    {
-      src: "/projects/finance-os/pedir-acesso.webp",
-      alt: {
-        pt: "Tela de pedido de acesso do FinanceOS",
-        en: "FinanceOS access request screen",
-      },
-      caption: { pt: "Pedido de acesso", en: "Access request" },
-      width: 1920,
-      height: 1080,
-    },
+    createShot("painel", "Painel com a previsão do mês", "Month forecast"),
+    createShot("cartoes", "Cartões e faturas", "Cards and statements"),
+    createShot("relatorio-do-mes", "Relatório do mês", "Monthly report"),
+    createShot("transacoes", "Transações", "Transactions"),
+    createShot("metas", "Metas", "Goals"),
+    createShot("entrada", "Tela de entrada", "Sign-in screen"),
   ],
   phoneShot: {
     src: "/projects/finance-os/celular.webp",
     alt: { pt: "FinanceOS no celular", en: "FinanceOS on a phone" },
-    caption: { pt: "A mesma entrada no celular", en: "Same screen on a phone" },
+    caption: { pt: "Entrada no celular", en: "Sign-in on a phone" },
     width: 780,
     height: 1688,
   },
   note: {
-    pt: "Capturas da versão atual. As telas internas guardam dados pessoais e não aparecem aqui.",
-    en: "Screens from the current version. Internal screens hold personal data and are not shown here.",
+    pt: "Telas da versão atual, com dados fictícios.",
+    en: "Screens from the current version, with fictional data.",
   },
 };

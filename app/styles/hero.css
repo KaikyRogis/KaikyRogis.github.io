@@ -1,5 +1,5 @@
 .hero {
-  --figure-width: min(58vw, 104svh);
+  --figure-width: min(64vw, 116svh);
   --word-size: min(18.2vw, 40svh);
   position: relative;
   isolation: isolate;
@@ -196,7 +196,7 @@
   }
 
   .hero {
-    --figure-width: min(118vw, 74svh);
+    --figure-width: min(126vw, 80svh);
     --word-size: min(44vw, 30svh);
     height: auto;
     padding: 84px 0 32px;
@@ -243,7 +243,7 @@
   }
 
   .hero__toggle {
-    bottom: calc(var(--word-size) * 0.98);
+    bottom: calc(var(--word-size) * 0.97);
     z-index: 2;
   }
 

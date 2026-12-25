@@ -32,6 +32,7 @@ export const en: SiteCopy = {
     "Databases",
     "Technical support",
     "Interfaces",
+    "English B1",
   ],
   about: {
     title: "I like understanding how things work.",
@@ -96,6 +97,11 @@ export const en: SiteCopy = {
       practical: "Hands-on experience",
       learning: "Still learning",
     },
+    languagesTitle: "Languages",
+    languages: [
+      { name: "English", level: "B1", detail: "Intermediate level" },
+      { name: "Portuguese", level: "Native", detail: "Mother tongue" },
+    ],
   },
   journey: {
     title: "Journey",
@@ -107,14 +113,20 @@ export const en: SiteCopy = {
         text: "LinkPro technical support, operational problem analysis, tax-file processing and correction, user training, infrastructure and internal tool development. I also contribute to process improvement, interface evolution and the company's technical decisions.",
       },
       {
+        period: "Aug 2023 to Sep 2024",
+        place: "Self-employed",
+        role: "Freelancer",
+        text: "Independent technology work between Fundação São Francisco Xavier and Stage Sistemas.",
+      },
+      {
         period: "Apr 2022 to Aug 2023",
-        place: "Fundação São Francisco Xavier",
+        place: "Fundação São Francisco Xavier, Ipatinga, Brazil",
         role: "HR Operations Apprentice",
         text: "Administrative routines and corporate systems using SAP Logon 750, process organization, data control and internal operations support.",
       },
     ],
     extra:
-      "Experience with corporate systems such as SAP, Tasy and Ronda, as well as administrative, technology and independent work.",
+      "Experience with corporate systems such as SAP, Tasy and Ronda, as well as administrative and technology work.",
     educationTitle: "Education",
     degree: "Computer Science",
     school: "UNILESTE, 2023 to December 2026",

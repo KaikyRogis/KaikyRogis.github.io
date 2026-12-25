@@ -3,6 +3,9 @@ name: Deploy portfolio to GitHub Pages
 on:
   push:
     branches: [main]
+  # Uma vez por mês, para o tempo de empresa do currículo continuar certo
+  schedule:
+    - cron: "0 9 1 * *"
   workflow_dispatch:
 
 permissions:

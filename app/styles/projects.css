@@ -103,17 +103,11 @@
   border-radius: clamp(12px, 1.8vw, 28px);
 }
 
-/* Os painéis empilham um sobre o outro só quando cabem inteiros na tela */
-@media (min-width: 1000px) and (min-height: 740px) {
-  .project {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-    min-height: 740px;
-  }
-
+/* Um painel depois do outro: nenhum cobre o texto ou o botão do anterior */
+@media (min-width: 1000px) {
+  .project,
   .project__inner {
-    height: 100%;
+    min-height: min(100svh, 1100px);
   }
 }
 

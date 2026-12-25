@@ -29,6 +29,7 @@ export const pt = {
     "Banco de dados",
     "Suporte técnico",
     "Interfaces",
+    "Inglês B1",
   ],
   about: {
     title: "Gosto de entender como as coisas funcionam.",
@@ -93,6 +94,11 @@ export const pt = {
       practical: "Experiência prática",
       learning: "Em evolução",
     },
+    languagesTitle: "Idiomas",
+    languages: [
+      { name: "Inglês", level: "B1", detail: "Nível intermediário" },
+      { name: "Português", level: "Nativo", detail: "Língua materna" },
+    ],
   },
   journey: {
     title: "Trajetória",
@@ -104,14 +110,20 @@ export const pt = {
         text: "Suporte técnico ao LinkPro, análise de problemas operacionais, processamento e correção de arquivos fiscais, treinamento de usuários, infraestrutura e desenvolvimento de ferramentas internas. Também participo da melhoria de processos, da evolução de interfaces e das decisões técnicas da empresa.",
       },
       {
+        period: "Ago 2023 a set 2024",
+        place: "Por conta própria",
+        role: "Freelancer",
+        text: "Trabalhos independentes de tecnologia entre a Fundação São Francisco Xavier e a Stage Sistemas.",
+      },
+      {
         period: "Abr 2022 a ago 2023",
-        place: "Fundação São Francisco Xavier",
+        place: "Fundação São Francisco Xavier, Ipatinga, MG",
         role: "Aprendiz de RH Pessoal",
         text: "Rotinas administrativas e sistemas corporativos com SAP Logon 750, organização de processos, controle de dados e suporte a operações internas.",
       },
     ],
     extra:
-      "Vivência com sistemas corporativos como SAP, Tasy e Ronda, além de trabalhos administrativos, tecnológicos e independentes.",
+      "Vivência com sistemas corporativos como SAP, Tasy e Ronda, além de trabalhos administrativos e tecnológicos.",
     educationTitle: "Formação",
     degree: "Ciência da Computação",
     school: "UNILESTE, 2023 a dezembro de 2026",
