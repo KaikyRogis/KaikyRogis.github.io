@@ -42,7 +42,7 @@ export function Contact({ copy }: { copy: SiteCopy }) {
           src="/desenho/kaiky-rascunho.webp"
           alt={contact.sketchAlt}
           width={1400}
-          height={1123}
+          height={1162}
           loading="lazy"
         />
       </div>

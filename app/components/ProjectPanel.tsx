@@ -12,6 +12,7 @@ import {
 
 import type { Locale } from "../content";
 import type { Project } from "../content/projects";
+import { scrollToPinnedPanel, usePinnedPanel } from "../hooks/usePinnedPanel";
 
 type Props = {
   project: Project;
@@ -29,10 +30,11 @@ export function ProjectPanel({
   onOpen,
 }: Props) {
   const panelRef = useRef<HTMLElement>(null);
+  usePinnedPanel(panelRef);
   const isMotionReduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: panelRef,
-    offset: ["start end", "start 0.3"],
+    offset: ["start end", "start start"],
   });
   const rotate = useTransform(
     scrollYProgress,
@@ -70,6 +72,11 @@ export function ProjectPanel({
             type="button"
             aria-haspopup="dialog"
             onClick={onOpen}
+            onFocus={(event) => {
+              if (event.currentTarget.matches(":focus-visible")) {
+                scrollToPinnedPanel(panelRef.current);
+              }
+            }}
           >
             {openLabel}
             <span className="sr-only">: {project.title}</span>

@@ -19,7 +19,8 @@ export const pt = {
     lead: "Eu transformo problemas reais em sistemas, automações e experiências digitais.",
     projects: "Ver projetos",
     resume: "Baixar currículo",
-    portraitAlt: "Desenho de Kaiky Rogis de óculos, terno azul e gravata",
+    portraitAlt:
+      "Desenho de Kaiky Rogis de óculos, cavanhaque, terno e gravata pretos",
     showSketch: "Ver o rascunho",
     showColor: "Voltar a colorir",
   },

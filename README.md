@@ -11,7 +11,7 @@ Site pessoal de Kaiky Rogis: um pôster ilustrado que se mexe, com os projetos, 
 ## Destaques
 
 - retrato em desenho, com um rascunho a caneta revelado pelo ponteiro ou pelo botão;
-- projetos em painéis de cor cheia, um depois do outro, cada um com sua ficha completa;
+- projetos em painéis de cor cheia que travam na tela e são cobertos pelo próximo, cada um com sua ficha;
 - adesivos que podem ser arrastados;
 - competências destacadas por nível de contato real;
 - versões em português e inglês, navegação por teclado e movimento reduzido;

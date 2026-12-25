@@ -103,12 +103,20 @@
   border-radius: clamp(12px, 1.8vw, 28px);
 }
 
-/* Um painel depois do outro: nenhum cobre o texto ou o botão do anterior */
-@media (min-width: 1000px) {
-  .project,
-  .project__inner {
-    min-height: min(100svh, 1100px);
-  }
+/*
+ * Cada painel trava ocupando a tela inteira. A margem é a pausa: só depois de
+ * rolar essa distância o próximo começa a subir por cima.
+ */
+.project {
+  --pause: 70svh;
+  position: sticky;
+  top: min(0px, 100dvh - var(--panel-height, 100dvh));
+  display: grid;
+  min-height: 100lvh;
+}
+
+.project:not(:last-of-type) {
+  margin-bottom: var(--pause);
 }
 
 @media (max-width: 860px) {

@@ -22,7 +22,7 @@ export const en: SiteCopy = {
     projects: "See projects",
     resume: "Download résumé",
     portraitAlt:
-      "Drawing of Kaiky Rogis wearing glasses, a blue suit and a tie",
+      "Drawing of Kaiky Rogis with a goatee and glasses, in a black suit and tie",
     showSketch: "See the sketch",
     showColor: "Color it again",
   },

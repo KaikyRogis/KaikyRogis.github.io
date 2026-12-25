@@ -31,25 +31,68 @@ for (const viewport of VIEWPORTS) {
   });
 }
 
-test("no project covers the button of another while scrolling", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1280, height: 680 });
-  await page.goto("/");
-  for (const slug of PROJECT_SLUGS) {
-    const button = page.locator(`#${slug} button`);
-    for (const block of ["end", "center", "start"] as const) {
-      const isOnTop = await button.evaluate((element, position) => {
-        const header = document.querySelector("header")!;
-        element.style.scrollMargin = `${header.offsetHeight + 40}px`;
-        element.scrollIntoView({ block: position, behavior: "instant" });
-        const { x, y, width, height } = element.getBoundingClientRect();
-        const top = document.elementFromPoint(x + width / 2, y + height / 2);
-        return element.contains(top);
-      }, block);
-      expect(isOnTop, `${slug} at ${block}`).toBe(true);
+for (const viewport of [
+  { width: 390, height: 700 },
+  { width: 1280, height: 620 },
+  { width: 1636, height: 870 },
+]) {
+  test(`projects pin before the next one rises at ${viewport.width}x${viewport.height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    await page.waitForFunction(() =>
+      [...document.querySelectorAll<HTMLElement>(".project")].every((panel) =>
+        panel.style.getPropertyValue("--panel-height"),
+      ),
+    );
+
+    // Rola a seção como uma pessoa e anota em que trechos cada botão está livre
+    const report = await page.evaluate(async (slugs) => {
+      document.documentElement.style.scrollBehavior = "auto";
+      const section = document.querySelector<HTMLElement>(".projects")!;
+      const start = section.getBoundingClientRect().top + window.scrollY;
+      const step = 20;
+      const pinned = slugs.map(() => 0);
+      const covered = slugs.map(() => false);
+      for (let y = 0; y < section.offsetHeight; y += step) {
+        window.scrollTo(0, start + y);
+        await new Promise(requestAnimationFrame);
+        slugs.forEach((slug, index) => {
+          const panel = document.getElementById(slug)!;
+          const next = document.getElementById(slugs[index + 1] ?? "");
+          const box = panel.querySelector("button")!.getBoundingClientRect();
+          const nextTop = next?.getBoundingClientRect().top ?? Infinity;
+          const isWhole = box.top >= 72 && box.bottom <= window.innerHeight;
+          if (isWhole && nextTop >= window.innerHeight) pinned[index] += step;
+          if (nextTop <= 1) covered[index] = true;
+        });
+      }
+      return { pinned, covered };
+    }, PROJECT_SLUGS);
+
+    // O último projeto não tem outro por cima dele
+    for (const index of [0, 1, 2]) {
+      expect(report.pinned[index]).toBeGreaterThan(viewport.height * 0.6);
+      expect(report.covered[index]).toBe(true);
     }
-  }
+  });
+}
+
+test("keyboard focus uncovers a project already covered", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const button = page.locator("#finance-os button");
+  await page.locator("#omnichat button").focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Shift+Tab");
+  await expect(button).toBeFocused();
+  const isUncovered = await button.evaluate((element) => {
+    const { x, y, width, height } = element.getBoundingClientRect();
+    const top = document.elementFromPoint(x + width / 2, y + height / 2);
+    return element.contains(top);
+  });
+  expect(isUncovered).toBe(true);
 });
 
 test("sketch button works on phones and on desktop", async ({ page }) => {

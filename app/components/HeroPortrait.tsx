@@ -10,7 +10,7 @@ import { useSketchReveal } from "../hooks/useSketchReveal";
 type Props = { copy: SiteCopy; areaRef: RefObject<HTMLElement | null> };
 
 const PORTRAIT_WIDTH = 1400;
-const PORTRAIT_HEIGHT = 1123;
+const PORTRAIT_HEIGHT = 1162;
 
 export function HeroPortrait({ copy, areaRef }: Props) {
   const sketchRef = useRef<HTMLImageElement>(null);
