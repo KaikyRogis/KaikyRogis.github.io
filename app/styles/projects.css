@@ -105,14 +105,20 @@
 
 /*
  * Cada painel trava ocupando a tela inteira. A margem é a pausa: só depois de
- * rolar essa distância o próximo começa a subir por cima.
+ * rolar essa distância o próximo começa a subir por cima. Ela é curta porque,
+ * parada demais, a rolagem perde a fluidez.
  */
 .project {
-  --pause: 70svh;
+  --pause: 30svh;
   position: sticky;
   top: min(0px, 100dvh - var(--panel-height, 100dvh));
   display: grid;
   min-height: 100lvh;
+}
+
+/* Marca o lugar do painel na página, que não muda quando ele trava */
+.project__flow {
+  display: block;
 }
 
 .project:not(:last-of-type) {

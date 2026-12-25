@@ -22,7 +22,7 @@ export const en: SiteCopy = {
     projects: "See projects",
     resume: "Download résumé",
     portraitAlt:
-      "Drawing of Kaiky Rogis with a goatee and glasses, in a black suit and tie",
+      "Drawing of Kaiky Rogis wearing glasses, a blue suit and a tie",
     showSketch: "See the sketch",
     showColor: "Color it again",
   },
@@ -106,6 +106,12 @@ export const en: SiteCopy = {
   journey: {
     title: "Journey",
     jobs: [
+      {
+        period: "Apr 2026 to today",
+        place: "OminiSafety, workplace safety SaaS",
+        role: "Partner and Full-Stack Developer",
+        text: "I take part in product decisions and build the platform that brings together training, certificates and expiry dates for several companies.",
+      },
       {
         period: "Sep 2024 to today",
         place: "Stage Sistemas, Ipatinga, Brazil",

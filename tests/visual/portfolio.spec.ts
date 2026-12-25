@@ -73,7 +73,7 @@ for (const viewport of [
 
     // O último projeto não tem outro por cima dele
     for (const index of [0, 1, 2]) {
-      expect(report.pinned[index]).toBeGreaterThan(viewport.height * 0.6);
+      expect(report.pinned[index]).toBeGreaterThan(viewport.height * 0.25);
       expect(report.covered[index]).toBe(true);
     }
   });

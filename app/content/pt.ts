@@ -19,8 +19,7 @@ export const pt = {
     lead: "Eu transformo problemas reais em sistemas, automações e experiências digitais.",
     projects: "Ver projetos",
     resume: "Baixar currículo",
-    portraitAlt:
-      "Desenho de Kaiky Rogis de óculos, cavanhaque, terno e gravata pretos",
+    portraitAlt: "Desenho de Kaiky Rogis de óculos, terno azul e gravata",
     showSketch: "Ver o rascunho",
     showColor: "Voltar a colorir",
   },
@@ -104,6 +103,12 @@ export const pt = {
   journey: {
     title: "Trajetória",
     jobs: [
+      {
+        period: "Abr 2026 até hoje",
+        place: "OminiSafety, SaaS de segurança do trabalho",
+        role: "Sócio e desenvolvedor full stack",
+        text: "Participo das decisões do produto e desenvolvo a plataforma que reúne treinamentos, certificados e vencimentos de várias empresas.",
+      },
       {
         period: "Set 2024 até hoje",
         place: "Stage Sistemas, Ipatinga, MG",
