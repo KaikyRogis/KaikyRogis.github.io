@@ -26,8 +26,8 @@ export const pt = {
   strip: [
     "Sistemas",
     "Automação",
-    "Banco de dados",
-    "Suporte técnico",
+    "Banco de Dados",
+    "Suporte Técnico",
     "Interfaces",
     "Inglês B1",
   ],
@@ -47,27 +47,27 @@ export const pt = {
     servicesTitle: "O que eu faço",
     services: [
       {
-        title: "Desenvolvimento de sistemas",
+        title: "Desenvolvimento de Sistemas",
         text: "Aplicações web e desktop, interfaces, regras de negócio e integrações.",
       },
       {
-        title: "Automação de processos",
+        title: "Automação de Processos",
         text: "Rotinas manuais e repetitivas convertidas em fluxos seguros, claros e rápidos.",
       },
       {
-        title: "Banco de dados",
+        title: "Banco de Dados",
         text: "Modelagem, consultas, validações e manipulação de dados com SQL e PostgreSQL.",
       },
       {
-        title: "Suporte técnico avançado",
+        title: "Suporte Técnico Avançado",
         text: "Diagnóstico de sistemas, redes, ambientes operacionais e incidentes críticos.",
       },
       {
-        title: "Experiência do usuário",
+        title: "Experiência do Usuário",
         text: "Fluxos claros, interfaces organizadas e produtos que as pessoas conseguem utilizar.",
       },
       {
-        title: "Análise e melhoria",
+        title: "Análise e Melhoria",
         text: "Investigação de causas, documentação e evolução contínua de processos e produtos.",
       },
     ],
@@ -90,14 +90,14 @@ export const pt = {
     lead: "Sem porcentagens: cada tecnologia aparece pelo contato real que tenho com ela.",
     filterLabel: "Destacar por nível",
     levels: {
-      frequent: "Uso frequente",
-      practical: "Experiência prática",
-      learning: "Em evolução",
+      frequent: "Uso Frequente",
+      practical: "Experiência Prática",
+      learning: "Em Evolução",
     },
     languagesTitle: "Idiomas",
     languages: [
-      { name: "Inglês", level: "B1", detail: "Nível intermediário" },
-      { name: "Português", level: "Nativo", detail: "Língua materna" },
+      { name: "Inglês", level: "B1", detail: "Nível Intermediário" },
+      { name: "Português", level: "Nativo", detail: "Língua Materna" },
     ],
   },
   journey: {
@@ -105,8 +105,8 @@ export const pt = {
     jobs: [
       {
         period: "Abr 2026 até hoje",
-        place: "OminiSafety, SaaS de segurança do trabalho",
-        role: "Sócio e desenvolvedor full stack",
+        place: "OminiSafety, SaaS de Segurança do Trabalho",
+        role: "Sócio e Desenvolvedor Full Stack",
         text: "Participo das decisões do produto e desenvolvo a plataforma que reúne treinamentos, certificados e vencimentos de várias empresas.",
       },
       {
@@ -118,7 +118,7 @@ export const pt = {
       {
         period: "Jan 2024 a ago 2024",
         place: "Coronel Fabriciano e Santa Bárbara, MG",
-        role: "Freelancer de TI e administrativo",
+        role: "Freelancer de TI e Administrativo",
         text: "Foi aqui que passei do administrativo para a TI. Cuidei do suporte e da manutenção de computadores e impressoras, criei gráficos no Power BI para reuniões com a prefeitura e implantei o ClickUp, com treinamento da equipe. Também fiz a ponte com o programador do site do escritório e ajudei com vídeos e identidade visual.",
       },
       {

@@ -13,7 +13,7 @@ function createShot(file: string, pt: string, en: string): ProjectShot {
 export const sintegraPro: Project = {
   slug: "sintegrapro",
   title: "SintegraPro",
-  category: { pt: "Sistema desktop fiscal", en: "Tax desktop app" },
+  category: { pt: "Sistema Desktop Fiscal", en: "Tax Desktop App" },
   status: {
     pt: "Projeto autoral, em evolução",
     en: "My own project, evolving",

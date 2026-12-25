@@ -14,8 +14,8 @@ export const ominiSafety: Project = {
   slug: "ominisafety",
   title: "OminiSafety",
   category: {
-    pt: "SaaS de segurança do trabalho",
-    en: "Workplace safety SaaS",
+    pt: "SaaS de Segurança do Trabalho",
+    en: "Workplace Safety SaaS",
   },
   status: { pt: "Homologação interna", en: "Internal validation" },
   summary: {
@@ -23,8 +23,8 @@ export const ominiSafety: Project = {
     en: "Training, certificates and expirations for many companies in one place, instead of scattered spreadsheets.",
   },
   role: {
-    pt: "Sócio e desenvolvedor full stack",
-    en: "Partner and full stack developer",
+    pt: "Sócio e Desenvolvedor Full Stack",
+    en: "Partner and Full Stack Developer",
   },
   problem: {
     pt: "Planilhas dispersas, certificados, vencimentos, treinamentos e auditorias sem uma visão central.",

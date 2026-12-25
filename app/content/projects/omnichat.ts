@@ -14,8 +14,8 @@ export const omniChat: Project = {
   slug: "omnichat",
   title: "OmniChat",
   category: {
-    pt: "Atendimento multidepartamental",
-    en: "Multi-department customer service",
+    pt: "Atendimento Multidepartamental",
+    en: "Multi-Department Customer Service",
   },
   status: {
     pt: "Em desenvolvimento, em dupla",
@@ -25,7 +25,7 @@ export const omniChat: Project = {
     pt: "Central de atendimento com filas, conversas e agenda, criada junto com Hauan Felipe.",
     en: "Customer service hub with queues, conversations and a calendar, built together with Hauan Felipe.",
   },
-  role: { pt: "Backend e arquitetura", en: "Backend and architecture" },
+  role: { pt: "Backend e Arquitetura", en: "Backend and Architecture" },
   problem: {
     pt: "Atendimentos, departamentos e retornos precisam compartilhar contexto em uma operação central.",
     en: "Customer interactions, departments and follow-ups need shared context in one central operation.",

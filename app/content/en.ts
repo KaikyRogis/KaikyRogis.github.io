@@ -30,7 +30,7 @@ export const en: SiteCopy = {
     "Systems",
     "Automation",
     "Databases",
-    "Technical support",
+    "Technical Support",
     "Interfaces",
     "English B1",
   ],
@@ -50,11 +50,11 @@ export const en: SiteCopy = {
     servicesTitle: "What I do",
     services: [
       {
-        title: "Systems development",
+        title: "Systems Development",
         text: "Web and desktop applications, interfaces, business rules and integrations.",
       },
       {
-        title: "Process automation",
+        title: "Process Automation",
         text: "Manual and repetitive routines converted into safe, clear and fast workflows.",
       },
       {
@@ -62,15 +62,15 @@ export const en: SiteCopy = {
         text: "Data modeling, queries, validation and manipulation with SQL and PostgreSQL.",
       },
       {
-        title: "Advanced technical support",
+        title: "Advanced Technical Support",
         text: "Diagnosis of systems, networks, operating environments and critical incidents.",
       },
       {
-        title: "User experience",
+        title: "User Experience",
         text: "Clear flows, organized interfaces and products people can actually use.",
       },
       {
-        title: "Analysis and improvement",
+        title: "Analysis and Improvement",
         text: "Root-cause investigation, documentation and continuous product and process improvement.",
       },
     ],
@@ -93,14 +93,14 @@ export const en: SiteCopy = {
     lead: "No percentages: each technology is shown by the real contact I have with it.",
     filterLabel: "Highlight by level",
     levels: {
-      frequent: "Frequent use",
+      frequent: "Frequent Use",
       practical: "Hands-on experience",
       learning: "Still learning",
     },
     languagesTitle: "Languages",
     languages: [
-      { name: "English", level: "B1", detail: "Intermediate level" },
-      { name: "Portuguese", level: "Native", detail: "Mother tongue" },
+      { name: "English", level: "B1", detail: "Intermediate Level" },
+      { name: "Portuguese", level: "Native", detail: "Mother Tongue" },
     ],
   },
   journey: {
@@ -108,8 +108,8 @@ export const en: SiteCopy = {
     jobs: [
       {
         period: "Apr 2026 to today",
-        place: "OminiSafety, workplace safety SaaS",
-        role: "Partner and Full-Stack Developer",
+        place: "OminiSafety, Workplace Safety SaaS",
+        role: "Partner and Full Stack Developer",
         text: "I take part in product decisions and build the platform that brings together training, certificates and expiry dates for several companies.",
       },
       {

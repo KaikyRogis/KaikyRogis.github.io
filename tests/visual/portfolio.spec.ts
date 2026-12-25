@@ -140,7 +140,7 @@ test("English page has no Portuguese interface text", async ({ page }) => {
   await page.goto("/en/");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.locator("main")).not.toContainText(
-    /Projetos|Competências|Trajetória|Mensagem|Meu papel|Uso frequente/,
+    /Projetos|Competências|Trajetória|Mensagem|Meu papel|Uso Frequente/,
   );
 });
 

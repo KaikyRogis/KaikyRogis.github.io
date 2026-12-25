@@ -13,7 +13,7 @@ function createShot(file: string, pt: string, en: string): ProjectShot {
 export const financeOs: Project = {
   slug: "finance-os",
   title: "FinanceOS",
-  category: { pt: "Finanças pessoais", en: "Personal finance" },
+  category: { pt: "Finanças Pessoais", en: "Personal Finance" },
   status: {
     pt: "Em uso pessoal e em evolução",
     en: "In personal use and evolving",
@@ -23,8 +23,8 @@ export const financeOs: Project = {
     en: "Know today how the month will end: expenses, cards, goals and planning on desktop and phone.",
   },
   role: {
-    pt: "Idealização, arquitetura e desenvolvimento full stack",
-    en: "Concept, architecture and full stack development",
+    pt: "Idealização, Arquitetura e Desenvolvimento Full Stack",
+    en: "Concept, Architecture and Full Stack Development",
   },
   problem: {
     pt: "Informações financeiras pessoais distribuídas entre diferentes controles.",
