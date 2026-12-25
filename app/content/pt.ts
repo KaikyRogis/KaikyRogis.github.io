@@ -110,10 +110,10 @@ export const pt = {
         text: "Suporte técnico ao LinkPro, análise de problemas operacionais, processamento e correção de arquivos fiscais, treinamento de usuários, infraestrutura e desenvolvimento de ferramentas internas. Também participo da melhoria de processos, da evolução de interfaces e das decisões técnicas da empresa.",
       },
       {
-        period: "Ago 2023 a set 2024",
-        place: "Por conta própria",
-        role: "Freelancer",
-        text: "Trabalhos independentes de tecnologia entre a Fundação São Francisco Xavier e a Stage Sistemas.",
+        period: "Jan 2024 a ago 2024",
+        place: "Coronel Fabriciano e Santa Bárbara, MG",
+        role: "Freelancer de TI e administrativo",
+        text: "Foi aqui que passei do administrativo para a TI. Cuidei do suporte e da manutenção de computadores e impressoras, criei gráficos no Power BI para reuniões com a prefeitura e implantei o ClickUp, com treinamento da equipe. Também fiz a ponte com o programador do site do escritório e ajudei com vídeos e identidade visual.",
       },
       {
         period: "Abr 2022 a ago 2023",

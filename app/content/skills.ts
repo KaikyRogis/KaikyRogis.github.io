@@ -51,6 +51,7 @@ export const skillGroups: SkillGroup[] = [
       createSkill("frequent", "Acesso remoto", "Remote access"),
       createSkill("practical", "Selenium"),
       createSkill("practical", "Power BI"),
+      createSkill("practical", "ClickUp"),
       createSkill("practical", "PowerShell"),
       createSkill("learning", "Testes / Playwright", "Testing / Playwright"),
       createSkill("learning", "IA com RAG / Ollama", "AI with RAG / Ollama"),
