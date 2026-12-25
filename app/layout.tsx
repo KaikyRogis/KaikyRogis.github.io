@@ -1,24 +1,29 @@
-import type { Metadata } from "next";
-import "./globals.css";
+import type { Metadata, Viewport } from "next";
+
+import "@fontsource/anton/latin-400.css";
+import "@fontsource-variable/onest";
+import "./styles/base.css";
+import "./styles/header.css";
+import "./styles/hero.css";
+import "./styles/about.css";
+import "./styles/projects.css";
+import "./styles/case-dialog.css";
+import "./styles/skills.css";
+import "./styles/journey.css";
+import "./styles/contact.css";
+
+const DESCRIPTION =
+  "Kaiky Rogis transforma problemas reais em sistemas, automações e experiências digitais. Conheça os projetos, as competências e a trajetória.";
+
+export const viewport: Viewport = { themeColor: "#ffc629" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://kaikyrogis.github.io"),
   title: "Kaiky Rogis | Desenvolvedor de Sistemas e Automação",
-  description:
-    "Portfólio de Kaiky Rogis: sistemas, automação, banco de dados, suporte técnico e produtos digitais.",
-  applicationName: "Kaiky Rogis — Digital Systems",
+  description: DESCRIPTION,
+  applicationName: "Kaiky Rogis",
   authors: [{ name: "Kaiky Rogis", url: "https://kaikyrogis.github.io" }],
   creator: "Kaiky Rogis",
-  keywords: [
-    "Kaiky Rogis",
-    "desenvolvedor de sistemas",
-    "automação",
-    "Next.js",
-    "NestJS",
-    "PostgreSQL",
-    "SintegraPro",
-    "OminiSafety",
-  ],
   alternates: {
     canonical: "/",
     languages: { "pt-BR": "/", en: "/en/" },
@@ -27,11 +32,10 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest",
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
   openGraph: {
-    title: "Kaiky Rogis — Digital Systems",
-    description:
-      "Eu transformo problemas reais em sistemas, automações e experiências digitais.",
+    title: "Kaiky Rogis",
+    description: DESCRIPTION,
     url: "https://kaikyrogis.github.io",
-    siteName: "Kaiky Rogis — Digital Systems",
+    siteName: "Kaiky Rogis",
     type: "website",
     locale: "pt_BR",
     images: [
@@ -39,14 +43,14 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Kaiky Rogis — Digital Systems",
+        alt: "Kaiky Rogis",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kaiky Rogis — Digital Systems",
-    description: "Sistemas, automação e experiências digitais.",
+    title: "Kaiky Rogis",
+    description: DESCRIPTION,
     images: ["/og.png"],
   },
 };
@@ -60,7 +64,7 @@ export default function RootLayout({
     name: "Kaiky Rogis Vieira de Jesus",
     alternateName: "Kaiky Rogis",
     url: "https://kaikyrogis.github.io",
-    image: "https://kaikyrogis.github.io/kaiky-portrait.webp",
+    image: "https://kaikyrogis.github.io/desenho/kaiky-colorido.webp",
     jobTitle: "Desenvolvedor de Sistemas e Analista de Sistemas",
     address: {
       "@type": "PostalAddress",

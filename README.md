@@ -1,8 +1,8 @@
-# Kaiky Rogis — Digital Systems
+# Kaiky Rogis
 
-Portfólio profissional de Kaiky Rogis, desenvolvido para apresentar experiências reais em sistemas, automação, suporte técnico, banco de dados e produtos digitais.
+Site pessoal de Kaiky Rogis: um pôster ilustrado que se mexe, com os projetos, as competências e a trajetória.
 
-![Prévia do portfólio Kaiky Rogis — Digital Systems](./public/portfolio-preview.webp)
+![Prévia do site de Kaiky Rogis](./public/portfolio-preview.webp)
 
 ## Site
 
@@ -10,29 +10,26 @@ Portfólio profissional de Kaiky Rogis, desenvolvido para apresentar experiênci
 
 ## Destaques
 
-- apresentação cinematográfica com profundidade responsiva e versão de movimento reduzido;
-- terminal interativo e central de navegação com `Ctrl + K`;
-- estudos de caso de SintegraPro, OminiSafety, Finance OS e OmniChat, com
-  capturas reais das interfaces e status apresentados de forma transparente;
-- trajetória profissional, formação e mapa de competências;
-- currículo atualizado para download com o nome original do arquivo;
-- layout responsivo e navegação por teclado;
-- publicação automática no GitHub Pages.
-- versão integral em inglês na rota `/en/`, com metadados próprios;
-- monitoramento diário de build, links internos e disponibilidade pública.
+- retrato em desenho, com um rascunho a caneta revelado pelo ponteiro ou pelo botão;
+- projetos em painéis de cor cheia que se empilham na rolagem, cada um com sua ficha completa;
+- adesivos que podem ser arrastados;
+- competências destacadas por nível de contato real;
+- versões em português e inglês, navegação por teclado e movimento reduzido;
+- publicação automática no GitHub Pages e monitoramento diário.
 
 ## Arquitetura
 
 ```text
 app/
-├── components/   # interface, diálogos, contato e cursor isolado
-├── data/         # conteúdo estruturado do portfólio
-├── hooks/        # comportamento acessível compartilhado
+├── components/   # seções e peças de interface
+├── content/      # textos em PT/EN, projetos, competências e contatos
+├── hooks/        # foco do diálogo e revelação do rascunho
+├── styles/       # tokens e um arquivo de estilo por seção
 ├── layout.tsx    # SEO, metadados e dados estruturados
-└── page.tsx      # composição das seções e experiência
+└── page.tsx      # versão em português (a inglesa fica em en/)
 ```
 
-O site usa exportação estática do Next.js para o GitHub Pages. A integração mínima com Vinext/Cloudflare é mantida exclusivamente para a cópia privada de revisão; não há banco de dados, migrações ou infraestrutura D1 no portfólio.
+O site usa exportação estática do Next.js para o GitHub Pages. A integração mínima com Vinext/Cloudflare é mantida exclusivamente para a cópia privada de revisão.
 
 ## Desenvolvimento
 
@@ -54,7 +51,7 @@ npm run check:links
 npm run monitor
 ```
 
-O build estático é gerado em `out/`. A versão 2.5.1 mantém a experiência orientada por evidências, corrige a descrição acessível da captura de movimentações do Finance OS e alinha a compatibilidade entre Three.js e o renderizador 3D, preservando profundidade responsiva, acessibilidade, mobile e movimento reduzido.
+O build estático é gerado em `out/`.
 
 ## Validação local
 

@@ -1,6 +1,6 @@
 {
   "name": "kaiky-rogis-portfolio",
-  "version": "2.5.1",
+  "version": "3.0.0",
   "private": true,
   "engines": {
     "node": ">=22.13.0"
@@ -26,15 +26,13 @@
     "quality": "npm run format:check && npm run typecheck && npm run lint && npm run check:images && npm run build && npm run check:links"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.8",
-    "@react-three/fiber": "^9.7.0",
-    "gsap": "^3.15.0",
+    "@fontsource-variable/onest": "^5.3.2",
+    "@fontsource/anton": "^5.3.1",
     "lucide-react": "^1.27.0",
     "motion": "^12.43.0",
     "next": "^16.2.12",
     "react": "19.2.8",
-    "react-dom": "19.2.8",
-    "three": "0.184.0"
+    "react-dom": "19.2.8"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",
@@ -43,7 +41,6 @@
     "@types/node": "22.19.19",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
-    "@types/three": "0.184.1",
     "@vitejs/plugin-react": "6.0.2",
     "@vitejs/plugin-rsc": "0.5.26",
     "eslint": "^9.39.2",
